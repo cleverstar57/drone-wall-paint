@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wall-paint-app-v5';
+const CACHE_NAME = 'wall-paint-app-v6';
 const APP_SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', event => {
