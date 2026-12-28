@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "牆面畫布｜無人機噴漆規劃",
+  "short_name": "牆面畫布",
+  "description": "在平板上規劃牆面畫布與噴漆圖形座標。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#f5f7fa",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

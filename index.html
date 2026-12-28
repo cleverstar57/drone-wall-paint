@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="牆面畫布">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <title>牆面畫布｜無人機噴漆規劃</title>
+  <style>
+    :root{font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#202a36;background:#f4f6f8;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:64px;background:#fff;border-bottom:1px solid #dfe5eb;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:14px}.brand{display:flex;gap:12px;align-items:center}.brandmark{width:34px;height:34px;border-radius:10px;background:#1f6f65;color:white;display:grid;place-items:center;font-size:18px}.brand strong{display:block;font-size:15px}.brand small{display:block;color:#73808d;margin-top:2px}.actions{display:flex;gap:8px}.btn{border:1px solid #cfd8df;border-radius:8px;padding:9px 13px;background:white;color:#273542;font-weight:600}.btn:hover{background:#f2f7f6}.btn.primary{background:#176f63;border-color:#176f63;color:white}.btn.primary:hover{background:#115c52}.btn.danger{color:#a23c35}.layout{display:grid;grid-template-columns:310px minmax(0,1fr) 280px;gap:14px;padding:14px;min-height:calc(100vh - 64px)}.panel,.stage{background:#fff;border:1px solid #e0e6eb;border-radius:12px;box-shadow:0 2px 8px #25364a0a}.panel{padding:15px;overflow:auto}.section{padding:0 0 15px;margin:0 0 15px;border-bottom:1px solid #edf0f3}.section:last-child{border:0;margin:0;padding:0}.section h2{font-size:13px;margin:0 0 12px;color:#465563;letter-spacing:.02em}.field{margin-bottom:10px}.field:last-child{margin-bottom:0}.field label{display:block;font-size:12px;color:#60707d;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #d8e0e5;border-radius:7px;background:#fff;padding:8px 9px;color:#26333d;min-height:36px}.field input[type=color]{padding:3px;height:36px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:11px;color:#84909a;line-height:1.55;margin:7px 0 0}.toolbar{display:flex;gap:6px;flex-wrap:wrap}.tool{border:1px solid #d6dfe5;background:white;border-radius:7px;padding:7px 9px;font-size:12px;color:#33414b}.tool.active{color:#145f55;background:#eaf5f2;border-color:#8ab8ac}.stage{display:flex;flex-direction:column;min-width:0;overflow:hidden}.stagehead{height:52px;border-bottom:1px solid #edf0f3;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#697681;font-size:12px}.stagebody{flex:1;min-height:430px;background:radial-gradient(#d5dce2 0.7px,transparent .7px);background-size:16px 16px;display:grid;place-items:center;padding:18px;overflow:auto}.svgwrap{width:min(100%,820px);max-height:100%;display:grid;place-items:center}.scene{width:100%;height:auto;max-height:calc(100vh - 190px);background:#fdfefe;border:1px solid #aeb9c2;box-shadow:0 12px 35px #1525351a;touch-action:none}.stagefoot{border-top:1px solid #edf0f3;padding:9px 14px;font-size:11px;color:#77838e;display:flex;justify-content:space-between;gap:8px}.legend{display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;background:#e3a847;border:1px solid #c58d36;border-radius:2px}.object{cursor:pointer}.object.selected{stroke:#176f63!important;stroke-width:.7!important;stroke-dasharray:2 1}.status{font-size:12px;color:#63717d;line-height:1.5}.status strong{color:#293742}.badge{display:inline-block;border-radius:20px;background:#edf4f2;color:#22645a;font-size:10px;padding:3px 7px;margin-left:4px}.divider{height:1px;background:#eef1f3;margin:10px 0}.full{width:100%}.fileinput{display:none}.help{font-size:12px;line-height:1.7;color:#53616d}.help b{color:#25333e}.mobiletitle{display:none}@media(max-width:1050px){.layout{grid-template-columns:280px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}.right .section{border:0;margin:0;padding:0}}@media(max-width:680px){.topbar{height:auto;min-height:58px;padding:9px 12px;align-items:flex-start}.brand small{display:none}.actions{flex-wrap:wrap;justify-content:flex-end}.btn{padding:8px 10px;font-size:12px}.layout{display:flex;flex-direction:column;padding:9px;gap:9px}.panel{padding:12px}.left{order:1}.stage{order:2}.right{order:3;display:block}.right .section{border-bottom:1px solid #edf0f3;margin-bottom:12px;padding-bottom:12px}.stagebody{min-height:310px;padding:10px}.scene{max-height:55vh}.stagehead{height:42px}.brand strong{font-size:13px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">✳</div><div><strong>牆面畫布 <span class="badge">離線原型</span></strong><small>無人機噴漆｜版面與座標規劃</small></div></div>
+    <div class="actions"><button class="btn" id="newBtn">新增設計</button><button class="btn" id="loadDesignBtn">載入 JSON</button><input class="fileinput" id="designFile" type="file" accept="application/json,.json"><button class="btn" id="svgBtn">匯出 SVG</button><button class="btn primary" id="jsonBtn">匯出整合 JSON</button></div>
+  </header>
+  <main class="layout">
+    <aside class="panel left">
+      <section class="section">
+        <h2>01　整面牆座標</h2>
+        <div class="row"><div class="field"><label for="wallW">牆寬（cm）</label><input id="wallW" type="number" min="20" value="100"></div><div class="field"><label for="wallH">牆高（cm）</label><input id="wallH" type="number" min="20" value="100"></div></div>
+        <div class="row"><div class="field"><label for="margin">安全內縮（cm）</label><input id="margin" type="number" min="0" value="10"></div><div class="field"><label>牆面原點</label><input value="左下角 (0,0)" disabled></div></div>
+        <p class="hint">橘色虛線是安全作畫區。四個牆角的實際定位資料由勘測／飛控階段提供；此原型先用牆寬、高建立平面座標。</p>
+      </section>
+      <section class="section">
+        <h2>02　畫布（像一張紙）</h2>
+        <div class="field"><label for="preset">紙張尺寸</label><select id="preset"><option value="21,29.7">A4 直式（21 × 29.7 cm）</option><option value="29.7,21">A4 橫式（29.7 × 21 cm）</option><option value="10,10">10 × 10 cm</option><option value="custom">自訂尺寸</option></select></div>
+        <div class="row"><div class="field"><label for="paperW">畫布寬（cm）</label><input id="paperW" type="number" min="1" value="21"></div><div class="field"><label for="paperH">畫布高（cm）</label><input id="paperH" type="number" min="1" value="29.7"></div></div>
+        <div class="row"><div class="field"><label for="placeX">畫布左下 X（cm）</label><input id="placeX" type="number" min="0" value="69"></div><div class="field"><label for="placeY">畫布左下 Y（cm）</label><input id="placeY" type="number" min="0" value="60.3"></div></div>
+        <div class="field"><label for="paperScale">畫布放大倍率（%）</label><input id="paperScale" type="number" min="1" value="100"></div>
+        <p class="hint">畫布內座標從左下角 (0,0) 起算。選「選取」後，拖紙張空白處可移動畫布；拖圖形則移動圖形。</p>
+      </section>
+      <section class="section">
+        <h2>03　畫圖與匯入</h2>
+        <div class="toolbar" id="tools"><button class="tool active" data-tool="select">選取圖形</button><button class="tool" data-tool="canvas">移動畫布</button><button class="tool" data-tool="circle">圓形</button><button class="tool" data-tool="rect">矩形</button><button class="tool" data-tool="line">線條</button></div>
+        <div class="divider"></div>
+        <button class="btn full" id="importBtn">匯入圖片</button><input class="fileinput" id="imageFile" type="file" accept="image/*">
+        <p class="hint">匯入後可用右側欄位定位、縮放及改變顯示顏色。支援 PNG、JPG、WebP。</p>
+      </section>
+    </aside>
+    <section class="stage">
+      <div class="stagehead"><span id="coords">牆面座標：左下角為原點｜單位 cm</span><span id="toolLabel">工具：選取</span></div>
+      <div class="stagebody"><div class="svgwrap"><svg id="scene" class="scene" viewBox="0 0 500 300" role="img" aria-label="牆面與畫布工作區"></svg></div></div>
+      <div class="stagefoot"><span class="legend"><i class="dot"></i>安全邊界</span><span id="objectCount">0 個物件</span><span id="localSaveStatus">設計會自動保存在此裝置</span><span>拖曳工具可在畫布上新增圖形</span></div>
+    </section>
+    <aside class="panel right">
+      <section class="section">
+        <h2>選取物件 <span id="selectedName" class="badge">尚未選取</span></h2>
+        <div class="row"><div class="field"><label for="objX">X（cm）</label><input id="objX" type="number" step="0.1"></div><div class="field"><label for="objY">Y（cm）</label><input id="objY" type="number" step="0.1"></div></div>
+        <div class="row"><div class="field"><label for="objW">寬（cm）</label><input id="objW" type="number" min="0.1" step="0.1"></div><div class="field"><label for="objH">高（cm）</label><input id="objH" type="number" min="0.1" step="0.1"></div></div>
+        <div class="field"><label for="objColor">顏色</label><input id="objColor" type="color" value="#ADD8E6"></div>
+        <button class="btn danger full" id="deleteBtn">刪除選取物件</button>
+      </section>
+      <section class="section">
+        <h2>整合檢查</h2>
+        <div class="status" id="status"></div>
+      </section>
+      <section class="section">
+        <h2>交給第 2 階段</h2>
+        <div class="help">匯出的 JSON 同時包含牆面、安全邊界、畫布位置與物件資料；SVG 可用來檢視向量圖形。第 2 階段可依物件的 <b>color</b> 分組，再規劃各色噴漆路徑。</div>
+        <p class="hint">目前圖片會以內嵌影像寫進匯出檔；顏色分區／路徑計算由第 2 階段負責。</p>
+      </section>
+    </aside>
+  </main>
+  <script>
+  (async()=>{
+    const $=id=>document.getElementById(id), scene=$('scene');
+    const defaultState={wallW:100,wallH:100,margin:10,paperW:21,paperH:29.7,x:69,y:60.3,scale:100,objects:[{id:'starter-circle',type:'circle',x:5.5,y:3.5,w:10,h:10,color:'#ADD8E6'}],selected:null,tool:'select'};
+    function openDraftDb(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return}const request=indexedDB.open('wall-paint-designs',1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('drafts'))request.result.createObjectStore('drafts')};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('Could not open local storage'))})}
+    async function loadDraft(){try{const db=await openDraftDb();return await new Promise((resolve,reject)=>{const request=db.transaction('drafts','readonly').objectStore('drafts').get('current');request.onsuccess=()=>resolve(request.result||null);request.onerror=()=>reject(request.error)})}catch{try{return JSON.parse(localStorage.getItem('wallPaintDraftV1')||'null')}catch{return null}}}
+    async function storeDraft(value){try{const db=await openDraftDb();await new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(value,'current');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Could not save draft'));tx.onabort=()=>reject(tx.error||new Error('Draft save was interrupted'))});return true}catch{try{localStorage.setItem('wallPaintDraftV1',JSON.stringify(value));return true}catch{return false}}}
+    function fromProject(d){if(!d||d.schema!=='wall-paint-design/v1')return null;const n=(v,f)=>Number.isFinite(Number(v))?Number(v):f;return{wallW:n(d.wall?.width,defaultState.wallW),wallH:n(d.wall?.height,defaultState.wallH),margin:n(d.wall?.safeInset,defaultState.margin),paperW:n(d.canvas?.width,defaultState.paperW),paperH:n(d.canvas?.height,defaultState.paperH),x:n(d.canvas?.placement?.x,defaultState.x),y:n(d.canvas?.placement?.y,defaultState.y),scale:n(d.canvas?.scalePercent,defaultState.scale),objects:Array.isArray(d.objects)?d.objects.map(o=>({id:o.id||crypto.randomUUID(),type:o.type,x:n(o.x,0),y:n(o.y,0),w:n(o.width??o.w,1),h:n(o.height??o.h,1),color:o.color||'#ADD8E6',...(o.type==='image'?{src:o.dataUrl||o.src||'',name:o.name||'image'}:{})})):[],selected:null,tool:'select'}}
+    const state=fromProject(await loadDraft())||JSON.parse(JSON.stringify(defaultState));
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const num=(id,fallback)=>{const n=Number($(id).value);return Number.isFinite(n)?n:fallback};
+    const actualW=()=>state.paperW*state.scale/100, actualH=()=>state.paperH*state.scale/100;
+    function readLayout(){state.wallW=Math.max(20,num('wallW',500));state.wallH=Math.max(20,num('wallH',300));state.margin=Math.max(0,num('margin',20));state.paperW=Math.max(1,num('paperW',21));state.paperH=Math.max(1,num('paperH',29.7));state.x=num('placeX',0);state.y=num('placeY',0);state.scale=Math.max(1,num('paperScale',100));render()}
+    function objSvg(o){const y=state.paperH-o.y-o.h;const common=`class="object ${state.selected===o.id?'selected':''}" data-id="${o.id}" fill="${esc(o.color)}" stroke="#24333b" stroke-width=".18"`;
+      if(o.type==='circle') return `<ellipse ${common} cx="${o.x+o.w/2}" cy="${state.paperH-(o.y+o.h/2)}" rx="${o.w/2}" ry="${o.h/2}"/>`;
+      if(o.type==='rect') return `<rect ${common} x="${o.x}" y="${y}" width="${o.w}" height="${o.h}"/>`;
+      if(o.type==='line') return `<line class="object ${state.selected===o.id?'selected':''}" data-id="${o.id}" x1="${o.x}" y1="${state.paperH-o.y}" x2="${o.x+o.w}" y2="${state.paperH-(o.y+o.h)}" stroke="${esc(o.color)}" stroke-width=".6"/>`;
+      if(o.type==='image') return `<image class="object ${state.selected===o.id?'selected':''}" data-id="${o.id}" href="${esc(o.src)}" x="${o.x}" y="${y}" width="${o.w}" height="${o.h}" preserveAspectRatio="none"/>`;
+      return '';
+    }
+    let draftTimer=null;
+    function scheduleDraftSave(){clearTimeout(draftTimer);$('localSaveStatus').textContent='正在儲存到此裝置…';draftTimer=setTimeout(async()=>{$('localSaveStatus').textContent=await storeDraft(project())?'已自動儲存到此裝置':'儲存失敗，請匯出 JSON 備份'},350)}
+    function render(){
+      scene.setAttribute('viewBox',`0 0 ${state.wallW} ${state.wallH}`);
+      const pw=actualW(),ph=actualH(), left=state.x, top=state.wallH-state.y-ph;
+      const safeX=Math.min(state.margin,state.wallW/2),safeY=Math.min(state.margin,state.wallH/2);
+      const inside=state.x>=safeX&&state.y>=safeY&&state.x+pw<=state.wallW-safeX&&state.y+ph<=state.wallH-safeY;
+      scene.innerHTML=`<rect x="0" y="0" width="${state.wallW}" height="${state.wallH}" fill="#fff"/><rect x="${safeX}" y="${safeY}" width="${Math.max(0,state.wallW-2*safeX)}" height="${Math.max(0,state.wallH-2*safeY)}" fill="#f8fbfa" stroke="#d59a42" stroke-width=".7" stroke-dasharray="3 2"/><text x="${safeX+2}" y="${safeY+5}" fill="#a5742e" font-size="4">安全作畫區｜距牆邊 ${state.margin} cm</text><g id="paperGroup" transform="translate(${left},${top}) scale(${state.scale/100},${state.scale/100})"><rect x="0" y="0" width="${state.paperW}" height="${state.paperH}" fill="#fff" stroke="#50616d" stroke-width=".35" vector-effect="non-scaling-stroke"/><rect x=".8" y=".8" width="${Math.max(0,state.paperW-1.6)}" height="${Math.max(0,state.paperH-1.6)}" fill="none" stroke="#d4dce1" stroke-width=".15" stroke-dasharray=".6 .4"/>${state.objects.map(objSvg).join('')}</g><text x="${left+2}" y="${top+5}" fill="#63717d" font-size="3.2">畫布 ${state.paperW} × ${state.paperH} cm（${state.scale}%）</text>`;
+      $('objectCount').textContent=`${state.objects.length} 個物件`;
+      const warnings=[];if(!inside)warnings.push('畫布有部分超出安全作畫區');if(state.margin*2>=state.wallW||state.margin*2>=state.wallH)warnings.push('安全內縮距離太大，安全區可能消失');
+      $('status').innerHTML=`<strong>${inside?'畫布位於安全作畫區內':'請檢查畫布位置'}</strong><br>牆面：${state.wallW} × ${state.wallH} cm<br>畫布實際尺寸：${pw.toFixed(1)} × ${ph.toFixed(1)} cm<br>畫布左下角：(${state.x.toFixed(1)}, ${state.y.toFixed(1)}) cm${warnings.length?`<br><span style="color:#a23c35">${warnings.join('；')}</span>`:''}`;
+      scene.querySelectorAll('.object').forEach(el=>el.addEventListener('pointerdown',e=>{e.stopPropagation();if(state.tool==='canvas'){beginCanvasDrag(e);return}if(state.tool==='select'){state.selected=el.dataset.id;const o=state.objects.find(item=>item.id===state.selected);if(o){const p=canvasPoint(e);drag={mode:'move',id:o.id,startX:p.x,startY:p.y,x:o.x,y:o.y};scene.setPointerCapture(e.pointerId)}syncSelected();render()}}));syncSelected();scheduleDraftSave();
+    }
+    function syncSelected(){const o=state.objects.find(x=>x.id===state.selected);$('selectedName').textContent=o?({circle:'圓形',rect:'矩形',line:'線條',image:'圖片'}[o.type]||o.type):'尚未選取';['objX','objY','objW','objH'].forEach((id,i)=>$(id).value=o?[o.x,o.y,o.w,o.h][i].toFixed(1):'');$('objColor').value=o?.color||'#e55843';}
+    function setTool(t){state.tool=t;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));$('toolLabel').textContent=`工具：${({select:'選取圖形',canvas:'移動畫布',circle:'圓形',rect:'矩形',line:'線條'})[t]}`}
+    document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+    ['wallW','wallH','margin','paperW','paperH','placeX','placeY','paperScale'].forEach(id=>$(id).addEventListener('change',readLayout));
+    $('preset').onchange=()=>{const v=$('preset').value;if(v!=='custom'){const [w,h]=v.split(',').map(Number);$('paperW').value=w;$('paperH').value=h;readLayout()}};
+    ['objX','objY','objW','objH'].forEach((id,i)=>$(id).addEventListener('change',()=>{const o=state.objects.find(x=>x.id===state.selected);if(!o)return;const v=Number($(id).value);if(Number.isFinite(v))o[['x','y','w','h'][i]]=Math.max(i>1?.1:-state.paperW,v);render()}));
+    $('objColor').oninput=()=>{const o=state.objects.find(x=>x.id===state.selected);if(o){o.color=$('objColor').value;render()}};
+    $('deleteBtn').onclick=()=>{state.objects=state.objects.filter(o=>o.id!==state.selected);state.selected=null;render()};
+    $('loadDesignBtn').onclick=()=>$('designFile').click();
+    $('designFile').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const design=JSON.parse(String(reader.result));const next=fromProject(design);if(!next)throw new Error('Unsupported design schema');Object.assign(state,next);$('wallW').value=state.wallW;$('wallH').value=state.wallH;$('margin').value=state.margin;$('paperW').value=state.paperW;$('paperH').value=state.paperH;$('placeX').value=state.x;$('placeY').value=state.y;$('paperScale').value=state.scale;$('preset').value=state.paperW===21&&state.paperH===29.7?'21,29.7':state.paperW===29.7&&state.paperH===21?'29.7,21':'custom';render()}catch{$('localSaveStatus').textContent='檔案格式不符，請選 wall-paint-design.json'}};reader.readAsText(file);e.target.value=''};
+    $('importBtn').onclick=()=>$('imageFile').click();
+    $('imageFile').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(state.paperW*.75,state.paperH*.75*im.width/im.height),h=w*im.height/im.width;const o={id:crypto.randomUUID(),type:'image',x:(state.paperW-w)/2,y:(state.paperH-h)/2,w,h,color:'#e55843',src:reader.result,name:file.name};state.objects.push(o);state.selected=o.id;setTool('select');render()};im.src=reader.result};reader.readAsDataURL(file);e.target.value=''};
+    let drag=null;
+    function wallPoint(e){const screenPoint=scene.createSVGPoint();screenPoint.x=e.clientX;screenPoint.y=e.clientY;return screenPoint.matrixTransform(scene.getScreenCTM().inverse())}
+    function canvasPoint(e){const p=wallPoint(e),wallY=state.wallH-p.y;return{x:(p.x-state.x)/(state.scale/100),y:(wallY-state.y)/(state.scale/100)}}
+    function beginCanvasDrag(e){const p=wallPoint(e);drag={mode:'canvas',pointerId:e.pointerId,startX:p.x,startY:p.y,x:state.x,y:state.y};scene.setPointerCapture(e.pointerId)}
+    scene.addEventListener('pointerdown',e=>{if(state.tool==='canvas'){if(e.target.closest?.('#paperGroup'))beginCanvasDrag(e);return}if(state.tool==='select')return;const p=canvasPoint(e);if(p.x<0||p.y<0||p.x>state.paperW||p.y>state.paperH)return;drag={mode:'draw',x:p.x,y:p.y,curX:p.x,curY:p.y};scene.setPointerCapture(e.pointerId)});
+    scene.addEventListener('pointermove',e=>{if(!drag)return;const wall=wallPoint(e);if(drag.mode==='canvas'){const pw=actualW(),ph=actualH();state.x=Math.max(0,Math.min(state.wallW-pw,drag.x+wall.x-drag.startX));state.y=Math.max(0,Math.min(state.wallH-ph,drag.y-(wall.y-drag.startY)));$('placeX').value=state.x.toFixed(1);$('placeY').value=state.y.toFixed(1);render();return}const p=canvasPoint(e);if(drag.mode==='move'){const o=state.objects.find(item=>item.id===drag.id);if(!o)return;o.x=Math.max(0,Math.min(Math.max(0,state.paperW-o.w),drag.x+p.x-drag.startX));o.y=Math.max(0,Math.min(Math.max(0,state.paperH-o.h),drag.y+p.y-drag.startY));syncSelected();render();return}drag.curX=p.x;drag.curY=p.y});
+    scene.addEventListener('pointerup',()=>{if(!drag)return;if(drag.mode==='move'||drag.mode==='canvas'){drag=null;render();return}let x=Math.min(drag.x,drag.curX),y=Math.min(drag.y,drag.curY),w=Math.max(.5,Math.abs(drag.curX-drag.x)),h=Math.max(.5,Math.abs(drag.curY-drag.y));if(state.tool==='circle'){const d=Math.max(w,h);w=h=d}const o={id:crypto.randomUUID(),type:state.tool,x,y,w,h,color:$('objColor').value};state.objects.push(o);state.selected=o.id;drag=null;setTool('select');render()});
+    scene.addEventListener('pointercancel',()=>{drag=null});
+    function project(){return {schema:'wall-paint-design/v1',coordinateSystem:{wallOrigin:'bottom-left',paperOrigin:'bottom-left',unit:'cm',xAxis:'right',yAxis:'up'},wall:{width:state.wallW,height:state.wallH,cornerLabels:['bottom-left','bottom-right','top-right','top-left'],safeInset:state.margin,corners:null},canvas:{width:state.paperW,height:state.paperH,scalePercent:state.scale,placement:{x:state.x,y:state.y,rotationDeg:0}},objects:state.objects.map(o=>({id:o.id,type:o.type,x:+o.x.toFixed(3),y:+o.y.toFixed(3),width:+o.w.toFixed(3),height:+o.h.toFixed(3),color:o.color,...(o.type==='image'?{name:o.name||'image',dataUrl:o.src}:{})})),notes:'Objects use canvas-local coordinates; map to wall with canvas placement and scale. Color path planning is a downstream stage.'}}
+    function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+    $('jsonBtn').onclick=()=>download('wall-paint-design.json',new Blob([JSON.stringify(project(),null,2)],{type:'application/json'}));
+    $('svgBtn').onclick=()=>{const copy=scene.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg');download('wall-paint-preview.svg',new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}))};
+    $('newBtn').onclick=()=>{if(state.objects.length&&!confirm('清除目前物件並建立新設計？'))return;state.objects=[];state.selected=null;render()};
+    $('wallW').value=state.wallW;$('wallH').value=state.wallH;$('margin').value=state.margin;$('paperW').value=state.paperW;$('paperH').value=state.paperH;$('placeX').value=state.x;$('placeY').value=state.y;$('paperScale').value=state.scale;
+    $('preset').value=state.paperW===21&&state.paperH===29.7?'21,29.7':state.paperW===29.7&&state.paperH===21?'29.7,21':'custom';
+    readLayout();
+    if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./service-worker.js').catch(()=>{$('localSaveStatus').textContent='網站可使用；離線快取尚未完成'});
+  })();
+  </script>
+</body>
+</html>
